@@ -19,8 +19,8 @@
 	<properties>
 		<java.version>17</java.version>
 		<spring-ai.version>2.0.0-M1</spring-ai.version>
-		<spring-cloud.version>2025.0.0</spring-cloud.version>
-		<springdoc.version>2.8.13</springdoc.version>
+		<spring-cloud.version>2025.1.0</spring-cloud.version>
+		<springdoc.version>3.0.0</springdoc.version>
 		<wiremock.version>3.9.2</wiremock.version>
 		<docker.image.exposed.port>8081</docker.image.exposed.port>
 		<!-- #16: docker dir lives in THIS repo now -->
@@ -117,10 +117,6 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-restclient</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>net.ttddyy.observation</groupId>
-			<artifactId>datasource-micrometer-spring-boot</artifactId>
 		</dependency>
 
 		<!-- #9: REMOVED — gateway-server-webflux (a service must not host a gateway),

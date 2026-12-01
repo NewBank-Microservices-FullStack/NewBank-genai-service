@@ -9,14 +9,19 @@ services:
       JWT_ISSUER_URI: ${JWT_ISSUER_URI}
       USER_SERVICE_URL: http://user-service
       ACCOUNT_SERVICE_URL: http://account-service
+      TRANSACTION_SERVICE_URL: http://transaction-service
       ADVISORS_URL: http://advisors-service
+      VECTOR_STORE_TYPE: pgvector
+      PGVECTOR_JDBC_URL: jdbc:postgresql://postgres:5432/vectordb
+      PGVECTOR_USERNAME: vectordb
+      PGVECTOR_PASSWORD: ${PGVECTOR_PASSWORD:-change-me}
     depends_on: [postgres]
   postgres:
     image: pgvector/pgvector:pg16
     environment:
       POSTGRES_DB: vectordb
       POSTGRES_USER: vectordb
-      POSTGRES_PASSWORD: change-me
+      POSTGRES_PASSWORD: ${PGVECTOR_PASSWORD:-change-me}
     ports: ["5432:5432"]
 
 # #13 smoke: docker compose up -d --build && ./smoke.sh

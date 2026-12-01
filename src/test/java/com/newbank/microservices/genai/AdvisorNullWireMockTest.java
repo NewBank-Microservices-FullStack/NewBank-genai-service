@@ -66,7 +66,8 @@ class AdvisorNullWireMockTest {
     @Test
     void realRequest_doesNotHitAdvisorsHttpEndpoint() {
         var request = new Advisor(2, "James", "Carter", Set.of(new Expertise(2, "surgery")));
-        org.mockito.Mockito.when(vectorStore.similaritySearch(org.mockito.ArgumentMatchers.any()))
+        org.mockito.Mockito.when(vectorStore.similaritySearch(
+                org.mockito.ArgumentMatchers.any(org.springframework.ai.vectorstore.SearchRequest.class)))
             .thenReturn(List.of());
 
         List<String> result = sneaky(() -> provider.getAdvisors(request));

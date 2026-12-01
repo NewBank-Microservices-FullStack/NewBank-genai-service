@@ -20,3 +20,8 @@
 | P2-16 | Hygiene | `docker/Dockerfile` (pom `dockerfile.dir` fixed), `docker-compose.yml`, `.github/workflows/ci.yml`, `LICENSE`, `CONTRIBUTING.md`, `.gitignore`, `FIXES.md` |
 | P2-17 | In-memory scale-out | `VectorStoreController.java` — pgvector-ready, async refresh, no `block()` on startup, validation before swap |
 | P2-18 | Guardrails | `Guardrails.java` — length caps, moderation, do-not-know policy, cost estimate |
+| E-19 | Boot 4 / Cloud / AI compatibility | `pom.xml` (Spring Cloud `2025.1.0`, SpringDoc `3.0.0`, removed broken observation dep), `ResilientClientConfig.java`, `MaskingAdvisor.java`, `BankTools.java`, `AIBeanConfiguration.java` (`spring.ai.vectorstore.type`) |
+| E-20 | Banking security & IDOR | `SecurityConfig.java` (JWT `roles`/`realm_access.roles` converter, CSP/no-store/frame headers, RFC 7807 401/403), `NewBankChatClient.java` (user-scoped memory & confirmation keys) |
+| E-21 | Maker-Checker & Idempotency | `BankTools.java` (`proposeAccountToCustomer`, `getCustomerById`, `getCustomerAccounts`, `getAccountTransactions`), `ToolConfirmationService.java` (action+SHA-256 payload digest+TTL), `IdempotencyService.java` |
+| E-22 | Audit, PII & Correlation | `AuditService.java`, `PiiMasker.java`, `MaskingAdvisor.java` (output scrubbing + metadata logging), `CorrelationIdFilter.java`, `logback-spring.xml`, `BankingApiController.java` |
+| E-23 | Web UI & Health | `src/main/resources/static/` (CSP-safe banking assistant console), `AdvisorVectorStoreHealthIndicator.java`, `EnterpriseSecurityIntegrationTest.java` |

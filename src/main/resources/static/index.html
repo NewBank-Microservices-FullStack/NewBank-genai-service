@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NewBank GenAI — Enterprise Banking Assistant</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-badge">NB</div>
+        <div>
+          <h1>NewBank GenAI</h1>
+          <p class="subtitle">Enterprise Banking Console</p>
+        </div>
+      </div>
+
+      <section class="panel">
+        <h2>Gateway Identity (JWT)</h2>
+        <label class="field-label" for="jwtInput">Bearer Token</label>
+        <input id="jwtInput" type="password" placeholder="Paste gateway-issued JWT..." autocomplete="off">
+        <div class="row-actions">
+          <button id="saveJwtBtn" class="btn btn-secondary" type="button">Set Token</button>
+          <button id="clearJwtBtn" class="btn btn-ghost" type="button">Clear</button>
+        </div>
+        <p id="jwtStatus" class="meta-text">No token configured (stored in sessionStorage only).</p>
+      </section>
+
+      <section class="panel">
+        <h2>Session &amp; Controls</h2>
+        <label class="field-label" for="conversationIdInput">Conversation ID</label>
+        <input id="conversationIdInput" type="text" placeholder="e.g. desk-session-1">
+        <div class="toggle-row">
+          <label class="checkbox-label">
+            <input id="streamToggle" type="checkbox">
+            <span>Stream responses (SSE)</span>
+          </label>
+        </div>
+        <div class="row-actions">
+          <button id="clearConvBtn" class="btn btn-ghost" type="button">Reset Conversation</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Quick Banking Prompts</h2>
+        <div class="prompt-chips">
+          <button class="chip" type="button" data-prompt="List the customers we have in the bank">List Customers</button>
+          <button class="chip" type="button" data-prompt="Find advisors specializing in wealth management">Find Advisors</button>
+          <button class="chip" type="button" data-prompt="Show recent transactions for customer 1 account 1">Account Transactions</button>
+          <button class="chip" type="button" data-prompt="Propose opening a savings account named Emergency Reserve for customer 1">Propose Account</button>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <div class="status-row">
+          <span>Service Health</span>
+          <span id="healthBadge" class="pill pill-muted">Checking...</span>
+        </div>
+        <div class="status-row">
+          <span>Last Correlation ID</span>
+          <code id="corrIdText" class="corr-id">—</code>
+        </div>
+        <a class="doc-link" href="/swagger-ui.html" target="_blank" rel="noopener">OpenAPI / Swagger UI &rarr;</a>
+      </section>
+    </aside>
+
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h2>Conversational Banking Assistant</h2>
+          <p class="subtitle">JWT-authenticated &middot; PII-masked &middot; Maker-Checker protected</p>
+        </div>
+        <div id="modelBadge" class="pill pill-info">Ready</div>
+      </header>
+
+      <div id="messages" class="messages" aria-live="polite">
+        <div class="msg msg-system">
+          Welcome to NewBank GenAI. Set a valid gateway Bearer JWT in the sidebar to query customers, accounts, transactions, or advisors. Mutating operations use a mandatory two-step Maker-Checker confirmation flow.
+        </div>
+      </div>
+
+      <div id="confirmationBanner" class="confirm-banner hidden" role="alert">
+        <div class="confirm-body">
+          <strong>Maker-Checker Confirmation Required</strong>
+          <p id="confirmSummary"></p>
+          <span id="confirmMeta" class="meta-text"></span>
+        </div>
+        <div class="confirm-actions">
+          <button id="confirmApproveBtn" class="btn btn-primary" type="button">Confirm &amp; Execute</button>
+          <button id="confirmCancelBtn" class="btn btn-ghost" type="button">Dismiss</button>
+        </div>
+      </div>
+
+      <form id="chatForm" class="composer">
+        <textarea id="promptInput" rows="2" maxlength="4000" placeholder="Ask about customers, accounts, transactions, or advisors..." required></textarea>
+        <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

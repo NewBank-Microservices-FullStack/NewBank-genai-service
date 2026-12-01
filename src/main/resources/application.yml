@@ -10,6 +10,8 @@ spring:
     chat:
       client:
         enabled: true
+    vectorstore:
+      type: ${VECTOR_STORE_TYPE:memory}
     # #6: single provider (OpenAI). No spring.ai.azure.* block anymore.
     openai:
       api-key: ${OPENAI_API_KEY:demo}
@@ -38,6 +40,9 @@ management:
     web:
       exposure:
         include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
   metrics:
     tags:
       application: ${spring.application.name}
@@ -59,6 +64,9 @@ newbank:
     vector-store-type: ${VECTOR_STORE_TYPE:memory}
     max-prompt-chars: ${MAX_PROMPT_CHARS:4000}
     rate-limit-per-minute: ${RATE_LIMIT_PER_MINUTE:30}
+    daily-token-budget: ${DAILY_TOKEN_BUDGET:100000}
+    confirmation-ttl-seconds: ${CONFIRMATION_TTL_SECONDS:300}
+    idempotency-ttl-seconds: ${IDEMPOTENCY_TTL_SECONDS:300}
 
 resilience4j:
   circuitbreaker:
@@ -68,6 +76,10 @@ resilience4j:
         failureRateThreshold: 50
         waitDurationInOpenState: 30s
       accountService:
+        slidingWindowSize: 20
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+      transactionService:
         slidingWindowSize: 20
         failureRateThreshold: 50
         waitDurationInOpenState: 30s
