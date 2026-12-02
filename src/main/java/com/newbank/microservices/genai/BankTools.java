@@ -16,6 +16,8 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 import tools.jackson.core.JacksonException;
+import org.springframework.validation.annotation.Validated;
+import tools.jackson.core.JacksonException;
 
 import com.newbank.microservices.genai.dto.AccountDetails;
 import com.newbank.microservices.genai.dto.AccountRequest;
@@ -32,6 +34,8 @@ import com.newbank.microservices.genai.dto.TransactionDetails;
  * #15: logs carry ids/flags only, never customer PII.
  */
 @Component
+@Validated
+public class BankTools {
 @Validated
 public class BankTools {
 
@@ -79,6 +83,7 @@ public class BankTools {
     }
 
     @Tool(description = "List the customers in the bank system")
+    @PreAuthorize("hasAnyRole('USER','ADMIN','ADVISOR')")
     @PreAuthorize("hasAnyRole('USER','ADMIN','ADVISOR')")
     public List<CustomerDetails> listCustomers() {
         LOG.info("listCustomers()");
@@ -236,7 +241,10 @@ public class BankTools {
 
     @Tool(description = "List the advisors in the bank")
     @PreAuthorize("hasAnyRole('USER','ADMIN','ADVISOR')")
+    @PreAuthorize("hasAnyRole('USER','ADMIN','ADVISOR')")
     public List<String> listAdvisors(@ToolParam(required = false) Advisor advisorRequest) {
+        // #10: null is valid — provider returns a paginated list. Log a flag, not content.
+        LOG.info("listAdvisors() hasCriteria={}", advisorRequest != null);
         // #10: null is valid — provider returns a paginated list. Log a flag, not content.
         LOG.info("listAdvisors() hasCriteria={}", advisorRequest != null);
         try {

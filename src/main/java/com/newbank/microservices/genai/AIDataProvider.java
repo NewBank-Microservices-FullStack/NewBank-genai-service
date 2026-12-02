@@ -3,12 +3,16 @@ package com.newbank.microservices.genai;
 import java.util.List;
 
 import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
+import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -151,6 +155,7 @@ public class AIDataProvider {
         SearchRequest request = SearchRequest.builder()
             .query(advisorAsJson)
             .topK(20)
+            .topK(20)
             .build();
 
         List<Document> topMatches = this.vectorStore.similaritySearch(request);
@@ -202,7 +207,16 @@ public class AIDataProvider {
     }
 
     @CircuitBreaker(name = "userService", fallbackMethod = "addCustomerFallback")
+    @SuppressWarnings("unused")
+    AccountDetails addAccountFallback(int customerId, AccountRequest accountRequest, Throwable t) {
+        throw new DownstreamUnavailableException("account-service unavailable", t);
+    }
+
+    @CircuitBreaker(name = "userService", fallbackMethod = "addCustomerFallback")
     public CustomerDetails addCustomerToBank(CustomerRequest customerRequest) {
+        return withAuth(restClient.post()
+            .uri(userServiceUrl + "/customers")
+            .body(customerRequest))
         return withAuth(restClient.post()
             .uri(userServiceUrl + "/customers")
             .body(customerRequest))
@@ -210,6 +224,15 @@ public class AIDataProvider {
             .body(CustomerDetails.class);
     }
 
+    @SuppressWarnings("unused")
+    CustomerDetails addCustomerFallback(CustomerRequest customerRequest, Throwable t) {
+        throw new DownstreamUnavailableException("user-service unavailable", t);
+    }
+
+    public static class DownstreamUnavailableException extends RuntimeException {
+        public DownstreamUnavailableException(String message, Throwable cause) {
+            super(message, cause);
+        }
     @SuppressWarnings("unused")
     CustomerDetails addCustomerFallback(CustomerRequest customerRequest, Throwable t) {
         throw new DownstreamUnavailableException("user-service unavailable", t);

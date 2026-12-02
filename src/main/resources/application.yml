@@ -6,6 +6,8 @@ spring:
   config:
     # #6: the `classpath:/creds.yaml` import is gone — secrets come from env only.
     import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
+    # #6: the `classpath:/creds.yaml` import is gone — secrets come from env only.
+    import: optional:configserver:${CONFIG_SERVER_URL:http://localhost:8888/}
   ai:
     chat:
       client:
@@ -102,6 +104,11 @@ springdoc:
 
 logging:
   level:
+    root: INFO
+    com.newbank: INFO
+    # #15: NEVER debug-log advisor/chat content in production (PII).
+    org.springframework.ai.chat.client.advisor: WARN
+    org.springframework.ai: WARN
     root: INFO
     com.newbank: INFO
     # #15: NEVER debug-log advisor/chat content in production (PII).

@@ -42,6 +42,7 @@ import com.newbank.microservices.genai.dto.ChatResponse;
 @RestController
 @RequestMapping("/")
 @SecurityRequirement(name = "bearer-jwt")
+@SecurityRequirement(name = "bearer-jwt")
 public class NewBankChatClient {
 
     private static final Logger LOG = LoggerFactory.getLogger(NewBankChatClient.class);
@@ -73,6 +74,7 @@ public class NewBankChatClient {
         this.auditService = auditService;
         this.defaultModelName = defaultModelName;
         this.chatClient = builder
+            .defaultSystem(Guardrails.SYSTEM_PROMPT)
             .defaultSystem(Guardrails.SYSTEM_PROMPT)
             .defaultAdvisors(
                 MessageChatMemoryAdvisor.builder(chatMemory)
